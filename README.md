@@ -78,11 +78,21 @@ For GarageBand's more complex or percussion-oriented kits, the higher-pitched no
 
 <br>
 
-## Run (local):
+## Local Development:
+
+### Update/install Dependencies:
+
+    scripts/.install-dependencies.bat
+
+### Run:
 
     scripts/.run.bat
 
-## Build and Run (local):
+### Run Tests:
+
+    scripts/.run-tests.bat
+
+### Build and Run:
 
     scripts/.build.bat
     scripts/.run-build.bat
@@ -93,3 +103,5 @@ For GarageBand's more complex or percussion-oriented kits, the higher-pitched no
 
 - https://fsymbols.com/signs/arrow/
 - https://www.musicca.com/pt/metronomo/
+- https://blog.lsantos.dev/comecando-com-o-node-js-test-runner/
+- https://nodejs.org/learn/test-runner/collecting-code-coverage/

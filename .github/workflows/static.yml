@@ -40,7 +40,7 @@ jobs:
         if: steps.cache-tsc.outputs.cache-hit != 'true'
         run: |
           chmod +x ./.bash
-          ./.bash installDeps
+          ./.bash installDependencies
 
       - name: Build static content
         run: |

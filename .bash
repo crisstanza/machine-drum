@@ -1,19 +1,28 @@
 #!/bin/bash
 clear ; cd "$(dirname "${0}")"
 
-installDeps() {
+installDependencies() {
     npm install -g typescript
     npm install -g html-minifier-terser
     npm install -g html-validate
+    
+    npm config set allow-scripts=esbuild --location=user
+    npm install -g tsx
+    
+    npm install --save-dev @types/node
 }
 
-deps() {
+showDependencies() {
     echo -n 'node: ' ; node -v
     echo -n 'npm: ' ; npm -v
     echo -n 'npx: ' ; npx -v
     echo -n 'tsc: ' ; tsc -v
     local ESBUILD_VERSION=`npx esbuild --version`
     echo "esbuild: ${ESBUILD_VERSION}"
+    
+    echo -n 'html-minifier-terser: ' ; html-minifier-terser --version
+    echo -n 'html-validate: ' ; html-validate --version
+    echo -n 'tsx: ' ; tsx --version
 }
 
 clean() {
@@ -78,9 +87,16 @@ run() {
     npx live-server src --port=8888
 }
 
+runTests() {
+    npx tsx --test --experimental-test-coverage --test-coverage-exclude=tests/** tests/**/*.ts || exit 1
+}
+
 build() {
     clean
     mkdir build
+    
+    runTests
+    echo ''
     
     minifyCSS
     transpileJS

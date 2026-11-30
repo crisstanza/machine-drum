@@ -64,7 +64,7 @@ export class MDPlayer extends MDPlayerConstants {
     if (!this.song) {
       return;
     }
-    const elapsedSeconds = Math.floor((stepIndex * this.calcSubdivisionsInterval(this.song)) / 1000);
+    const elapsedSeconds = Math.floor((stepIndex * MDPlayer.calcSubdivisionsInterval(this.song)) / 1000);
     const minutes = Math.floor(elapsedSeconds / 60)
       .toString()
       .padStart(2, "0");
@@ -87,7 +87,7 @@ export class MDPlayer extends MDPlayerConstants {
     this.updateSongPosition(stepIndex);
   }
 
-  private calcSubdivisionsInterval(song: MDSong) {
+  public static calcSubdivisionsInterval(song: MDSong) {
     return 1000 / (song.bpm / 60) / song.subdivisions;
   }
 
@@ -173,7 +173,7 @@ export class MDPlayer extends MDPlayerConstants {
 
   private calcSongDuration(song: MDSong) {
     const steps = this.calcSongSteps(song);
-    const durationInSeconds = Math.floor((steps * this.calcSubdivisionsInterval(song)) / 1000);
+    const durationInSeconds = Math.floor((steps * MDPlayer.calcSubdivisionsInterval(song)) / 1000);
     const minutes = Math.floor(durationInSeconds / 60)
       .toString()
       .padStart(2, "0");
@@ -551,7 +551,7 @@ export class MDPlayer extends MDPlayerConstants {
       finished: false,
     }));
     const sampleRate = this.audioContext.sampleRate;
-    const stepDuration = this.calcSubdivisionsInterval(song) / 1000;
+    const stepDuration = MDPlayer.calcSubdivisionsInterval(song) / 1000;
     const events: { buffer: AudioBuffer; frame: number; instrument: MDInstrument; trackIndex: number }[] = [];
     let stepIndex = 0;
     let latestSampleEndFrame = 0;
@@ -759,7 +759,7 @@ export class MDPlayer extends MDPlayerConstants {
     const newBpm = Math.max(Math.min(Number.isFinite(bpm) ? bpm : this.song.bpm, max), min);
     this.song.bpm = newBpm;
     this.songSpeed.value = newBpm.toString();
-    this.subdivisionsInterval = this.calcSubdivisionsInterval(this.song);
+    this.subdivisionsInterval = MDPlayer.calcSubdivisionsInterval(this.song);
     this.songDuration.innerText = this.calcSongDuration(this.song);
     this.updateSongPosition(this.currentPlayheadStepIndex);
   }
@@ -787,7 +787,7 @@ export class MDPlayer extends MDPlayerConstants {
     this.isSeekingProgress = false;
     this.songProgress.max = Math.max(0, this.calcSongSteps(this.song) - 1).toString();
     this.resetSongPosition();
-    this.subdivisionsInterval = this.calcSubdivisionsInterval(this.song);
+    this.subdivisionsInterval = MDPlayer.calcSubdivisionsInterval(this.song);
     this.songDuration.innerText = this.calcSongDuration(this.song);
     this.songSpeed.value = this.song.bpm.toString();
     this.songName.innerText = this.song.name ?? SONG_NAMES._;

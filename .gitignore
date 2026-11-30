@@ -1,9 +1,7 @@
+node_modules
 build
 src/js
 .vite
-
 .DS_Store
-
 GarageBand/**/WindowImage.jpg
-
 scripts/tmp/*
