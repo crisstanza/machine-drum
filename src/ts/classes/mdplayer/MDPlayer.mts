@@ -20,6 +20,10 @@ export class MDPlayer extends MDPlayerConstants {
   private downloadUrl?: string;
   private isDownloading = false;
 
+  public static calcSubdivisionsInterval(song: MDSong) {
+    return 1000 / (song.bpm / 60) / song.subdivisions;
+  }
+
   private syncTrackGains(song: MDSong) {
     song.data.tracks.forEach((track, index) => {
       let gainNode = this.trackGainNodes[index];
@@ -85,10 +89,6 @@ export class MDPlayer extends MDPlayerConstants {
     this.nextStepTime = this.isPlaying() ? this.audioContext.currentTime + this.scheduleLeadTime : 0;
     this.songProgress.value = stepIndex.toString();
     this.updateSongPosition(stepIndex);
-  }
-
-  public static calcSubdivisionsInterval(song: MDSong) {
-    return 1000 / (song.bpm / 60) / song.subdivisions;
   }
 
   private setMasterVolumeTitle() {
@@ -200,7 +200,7 @@ export class MDPlayer extends MDPlayerConstants {
     );
   }
 
-  initAudios() {
+  public initAudios() {
     this.audioLoading = Promise.all([
       this.loadAudioFiles(INSTRUMENTS.DRUMS, DRUMS_AUDIO_FILES), //
       this.loadAudioFiles(INSTRUMENTS.BASS, BASS_AUDIO_FILES),
@@ -285,7 +285,6 @@ export class MDPlayer extends MDPlayerConstants {
       return;
     }
 
-    this.syncTrackGains(this.song!);
     const stepDuration = this.subdivisionsInterval / 1000;
     while (this.pendingStopTime === undefined && this.nextStepTime < now + this.scheduleAheadTime) {
       this.playStep(this.nextStepTime);
@@ -369,7 +368,6 @@ export class MDPlayer extends MDPlayerConstants {
     if (this.isPaused || !this.isPlaying()) {
       return;
     }
-    this.syncTrackGains(this.song!);
     const steps = this.song!.data.tracks.map((track, index) => this.nextTrackStep(track, this.trackStates[index]));
     const stepIndex = this.currentStepIndex;
     this.scheduledPlayhead.push({ time: when, stepIndex });
@@ -457,7 +455,7 @@ export class MDPlayer extends MDPlayerConstants {
     return this.isPaused || this.playButton.classList.contains(HTML.CLASS_NAMES.ACTIVE);
   }
 
-  play() {
+  public play() {
     if (this.isPlaying()) {
       if (this.isPaused) {
         this.pause();
@@ -478,7 +476,7 @@ export class MDPlayer extends MDPlayerConstants {
     void this.schedulePlayback();
   }
 
-  async pause() {
+  public async pause() {
     if (!this.isPlaying()) {
       return;
     }
@@ -503,7 +501,7 @@ export class MDPlayer extends MDPlayerConstants {
     await this.audioContext.suspend();
   }
 
-  stop(resetProgress = true) {
+  public stop(resetProgress = true) {
     if (this.isPlaying()) {
       const wasPaused = this.isPaused;
       this.isSeekingProgress = false;
@@ -721,7 +719,7 @@ export class MDPlayer extends MDPlayerConstants {
     }
   }
 
-  songRepeatChanged() {
+  public songRepeatChanged() {
     if (this.song) {
       this.song.repeat = this.songRepeat.checked;
     }
@@ -736,14 +734,14 @@ export class MDPlayer extends MDPlayerConstants {
     this.seekSongPosition(Math.min(Math.max(0, stepIndex), Math.max(0, stepCount - 1)));
   }
 
-  songProgressChanged() {
+  public songProgressChanged() {
     if (this.song) {
       this.updateSongProgress();
       this.isSeekingProgress = false;
     }
   }
 
-  songProgressInput() {
+  public songProgressInput() {
     if (this.song) {
       this.isSeekingProgress = true;
       this.updateSongProgress();
@@ -764,26 +762,27 @@ export class MDPlayer extends MDPlayerConstants {
     this.updateSongPosition(this.currentPlayheadStepIndex);
   }
 
-  plus10Bpm() {
+  public plus10Bpm() {
     if (this.song) {
       this.updateSongSpeed(this.songSpeed.valueAsNumber + 10);
     }
   }
 
-  songSpeedChanged() {
+  public songSpeedChanged() {
     if (this.song) {
       this.updateSongSpeed(this.songSpeed.valueAsNumber);
     }
   }
 
-  minus10Bpm() {
+  public minus10Bpm() {
     if (this.song) {
       this.updateSongSpeed(this.songSpeed.valueAsNumber - 10);
     }
   }
 
-  songChanged() {
+  public songChanged() {
     this.song = this.songs[this.availableSongs.selectedIndex];
+    this.syncTrackGains(this.song);
     this.isSeekingProgress = false;
     this.songProgress.max = Math.max(0, this.calcSongSteps(this.song) - 1).toString();
     this.resetSongPosition();

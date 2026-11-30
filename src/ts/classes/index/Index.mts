@@ -82,7 +82,7 @@ export class Index {
     );
   }
 
-  async init() {
+  init() {
     this.availableSongs.addEventListener("change", () => this.player.songChanged());
 
     this.minus10Button.addEventListener("mousedown", () => this.player.minus10Bpm());

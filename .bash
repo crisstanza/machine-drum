@@ -88,7 +88,7 @@ run() {
 }
 
 runTests() {
-    npx tsx --test --experimental-test-coverage --test-coverage-exclude=tests/** tests/**/*.ts || exit 1
+    npx tsx --test --experimental-test-coverage --test-coverage-exclude=tests/** tests/**/*.test.ts || exit 1
 }
 
 build() {
@@ -111,7 +111,6 @@ build() {
     DO_NOT_COPY+=('js')
     DO_NOT_COPY+=('ts')
     
-    shopt -s globstar nullglob
     for filePath in src/*/ ; do
         local FOLDER_NAME=`basename ${filePath}`
         local CONTAINS=`_array_contains DO_NOT_COPY "${FOLDER_NAME}"`
@@ -124,14 +123,14 @@ build() {
     echo ''
     
     local TS=`date +%s`
+    shopt -s globstar nullglob
     for filePath in build/**/*.html ; do
         _replace_in_file '${TS}' "${TS}" "${filePath}"
     done
+    shopt -u globstar
     
     echo ''
     minifyHTML
-    
-    shopt -u globstar
 }
 
 runBuild() {
@@ -231,8 +230,8 @@ MIN_OPTION=0
 MAX_OPTION=0
 
 function _init_commands() { # pseudo-private
-    shopt -s lastpipe
     local I=1
+    shopt -s lastpipe
     cat `basename ${0}` | grep -v '^function\s_' | grep '()\s{' | \
     while read functionName ; do
         local COMMAND=${functionName%%()*}
@@ -244,6 +243,7 @@ function _init_commands() { # pseudo-private
             (( I++ ))
         fi
     done
+    shopt -u lastpipe
     (( MAX_OPTION = I - 1 ))
 }
 

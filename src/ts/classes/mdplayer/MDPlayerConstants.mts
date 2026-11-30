@@ -52,7 +52,7 @@ export abstract class MDPlayerConstants {
   protected readonly scheduledPlayhead: { time: number; stepIndex: number }[] = [];
   protected readonly scheduledSources = new Map<AudioBufferSourceNode, number>();
 
-  constructor(
+  public constructor(
     masterVolumeControl: HTMLInputElement, //
     playButton: HTMLButtonElement,
     pauseButton: HTMLButtonElement,
