@@ -251,7 +251,7 @@ function _quit() { # pseudo-private
     exit 0;
 }
 
-function _validate_option() {
+function _validate_option() { # pseudo-private
     local CANDIDATE="${1}"
     if (( CANDIDATE > MAX_OPTION || CANDIDATE < MIN_OPTION )) ; then
         echo 0
@@ -260,7 +260,7 @@ function _validate_option() {
     fi
 }
 
-function _validate_command() {
+function _validate_command() { # pseudo-private
     local CANDIDATE="${1}"
     if [[ "${CANDIDATE}" == 'clear' ]] ; then
         echo 1
