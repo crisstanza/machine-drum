@@ -33,6 +33,10 @@ clean() {
     rm -Rf scripts/tmp --verbose
 }
 
+cleanDSStore() {
+    find . -name ".DS_Store" -type f -delete
+}
+
 transpileJS() {
     echo ''
     echo 'npx tsc --listEmittedFiles'
