@@ -78,6 +78,14 @@ viteHelp() {
     npx vite --help
 }
 
+httpServerHelp() {
+    npx http-server --help
+}
+
+liveServerHelp() {
+    npx live-server --help
+}
+
 run() {
     # VITE works fine, but you can serve only the current folder
     # and it does not return 404 for not found paths:
