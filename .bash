@@ -256,35 +256,32 @@ function _init_commands() { # pseudo-private
         fi
     done
     shopt -u lastpipe
-    (( MAX_OPTION = I - 1 ))
+    COMMANDS[${I}]='clear'
+    (( MAX_OPTION = I ))
 }
 
 function _quit() { # pseudo-private
     exit 0;
 }
 
-function _validate_option() { # pseudo-private
+function _is_valid_option() { # pseudo-private
     local CANDIDATE="${1}"
     if (( CANDIDATE > MAX_OPTION || CANDIDATE < MIN_OPTION )) ; then
-        echo 0
+        echo 'false'
     else
-        echo 1
+        echo 'true'
     fi
 }
 
-function _validate_command() { # pseudo-private
+function _is_valid_command() { # pseudo-private
     local CANDIDATE="${1}"
-    if [[ "${CANDIDATE}" == 'clear' ]] ; then
-        echo 1
-        return
-    fi
     for command in ${COMMANDS[*]} ; do
         if [[ "${command}" == "${CANDIDATE}" ]] ; then
-            echo 1
+            echo 'true'
             return
         fi
     done
-    echo 0
+    echo 'false'
 }
 
 function _invalid_option() { # pseudo-private
@@ -312,8 +309,8 @@ function _run_commands() { # pseudo-private
     for input in ${INPUTS} ; do
         local COMMAND_TO_RUN=''
         if [[ "${input}" =~ ^[0-9]+$ ]] ; then
-            local IS_VALID_OPTION=`_validate_option "${input}"`
-            if (( ${IS_VALID_OPTION} == 1 )) ; then
+            local IS_VALID_OPTION=`_is_valid_option "${input}"`
+            if [[ "${IS_VALID_OPTION}" == 'true' ]] ; then
                 COMMAND_TO_RUN=${COMMANDS[input]}
             else
                 _invalid_option "${input}"
@@ -324,8 +321,8 @@ function _run_commands() { # pseudo-private
             if [[ "${input,,}" == 'q' || "${input,,}" == 'quit' ]] ; then
                 COMMAND_TO_RUN='_quit'
             else
-                local IS_VALID_COMMAND=`_validate_command "${input}"`
-                if (( ${IS_VALID_COMMAND} == 1 )) ; then
+                local IS_VALID_COMMAND=`_is_valid_command "${input}"`
+                if [[ "${IS_VALID_COMMAND}" == 'true' ]] ; then
                     COMMAND_TO_RUN=${input}
                 else
                     _invalid_command "${input}"
