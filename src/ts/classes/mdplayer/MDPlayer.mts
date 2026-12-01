@@ -123,7 +123,7 @@ export class MDPlayer extends MDPlayerConstants {
       range.setAttribute(HTML.ATTRIBUTE_NAMES.MAX, "1");
       range.setAttribute(HTML.ATTRIBUTE_NAMES.STEP, "0.05");
       range.setAttribute(HTML.ATTRIBUTE_NAMES.VALUE, volume);
-      range.addEventListener("change", () => this.trackVolumeChanged(range, song, i));
+      range.addEventListener("input", () => this.trackVolumeChanged(range, song, i));
       const link: HTMLAnchorElement = document.createElement("a");
       link.textContent = track.instrument;
       if (track.mute) {
