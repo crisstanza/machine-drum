@@ -103,5 +103,6 @@ For GarageBand's more complex or percussion-oriented kits, the higher-pitched no
 
 - https://fsymbols.com/signs/arrow/
 - https://www.musicca.com/pt/metronomo/
+- https://www.ultimate-guitar.com/explore/
 - https://blog.lsantos.dev/comecando-com-o-node-js-test-runner/
 - https://nodejs.org/learn/test-runner/collecting-code-coverage/
